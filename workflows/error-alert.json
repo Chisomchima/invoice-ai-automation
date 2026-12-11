@@ -1,0 +1,59 @@
+{
+  "name": "Novus Realty - Invoice Bot Error Alert",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "973eead2-26c9-47b0-85fd-da9d4ead7c5b",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "accounts@example.com",
+        "subject": "={{ '[Invoice bot] Workflow crashed: ' + $json.workflow.name }}",
+        "emailType": "text",
+        "message": "={{ 'The invoice workflow stopped with an error. Emails fetched in the same check after the failing one were NOT processed, and the Gmail trigger will not fetch them again. Search Gmail for: in:inbox -label:invoice-bot-done -label:invoice-bot-review\\n\\nWorkflow: ' + $json.workflow.name + '\\nFailed node: ' + ($json.execution.lastNodeExecuted || 'unknown') + '\\nError: ' + ($json.execution.error?.message || 'unknown') + '\\n\\nOpen the execution: ' + ($json.execution.url || 'n/a') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "bd579625-7c58-43b6-8652-0e36dc669b89",
+      "name": "Email the Error",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        0
+      ],
+      "webhookId": "be4d00d3-f49f-4c5e-89c6-dd774ecdfe91",
+      "credentials": {
+        "gmailOAuth2": {
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Email the Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}
