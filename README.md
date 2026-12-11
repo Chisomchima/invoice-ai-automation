@@ -5,7 +5,7 @@ An n8n automation that watches a Gmail inbox, extracts invoice details with Clau
 Koya AI Automation Developer programme, Cohort 4, Week 1.
 
 - **Video walkthrough:** [Loom link]
-- **Slide deck:** [PDF](docs/Novus%20Realty%20invoice%20automation.pdf) · [PowerPoint](docs/Novus%20Realty%20invoice%20automation.pptx)
+- **Slide deck:** [docs/Novus Realty invoice automation.pdf](docs/Novus%20Realty%20invoice%20automation.pdf)
 - **System documentation:** [docs/system-documentation.md](docs/system-documentation.md)
 - **Testing evidence:** [testing/test-evidence.md](testing/test-evidence.md)
 
@@ -34,9 +34,8 @@ workflows/
 sheets/
   invoice-log-template.xlsx Google Sheet template: Invoices, Processing Log, Test Evidence, Status Key
 docs/
-  Novus Realty invoice automation.pdf   Slide deck (PDF)
-  Novus Realty invoice automation.pptx  Slide deck (PowerPoint)
-  system-documentation.md               System documentation
+  Novus Realty invoice automation.pdf  Slide deck
+  system-documentation.md              System documentation
 testing/
   test-evidence.md          Results for the 10 test-pack emails
 ```
